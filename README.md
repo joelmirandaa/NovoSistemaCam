@@ -18,25 +18,25 @@ controle ao dono sem depender da nuvem e, no lado do PC, sem nem mexer na câmer
 
 O sistema se divide em dois lados, conforme **onde o código roda**:
 
-### Lado do PC — usa o RTSP pela rede, sem root, sem risco
+### Lado do PC | usa o RTSP pela rede, sem root, sem risco
 
 | # | Método | O que faz | Status |
 |---|--------|-----------|--------|
 | 1 | **Webcam sem latência** | Expõe a câmera como webcam virtual (Zoom, Meet, OBS…) | 🟢 base pronta |
 | 2 | **Gravar no PC (NVR)** | Gravação longa no HD, retenção automática, apagar/desapagar, salvar/não salvar | 🟡 em desenvolvimento |
 
-### 📷 Lado da câmera — roda dentro da câmera via cartão SD, precisa root
+### 📷 Lado da câmera | roda dentro da câmera via cartão SD, precisa root
 
 | # | Método | O que faz | Status |
 |---|--------|-----------|--------|
 | 3 | **Sistema sobreposto** | Nosso sistema rodando dentro da câmera, entregue pelo cartão SD | 🔴 pesquisa |
 | 4 | **Gravar no cartão (standalone)** | Grava 24h mesmo com o PC desligado | 🔴 pesquisa |
 
-**Distinção-chave:** os métodos **1 e 2 rodam no PC** e puxam o vídeo pela rede — não tocam o
+**Distinção-chave:** os métodos **1 e 2 rodam no PC** e puxam o vídeo pela rede não tocam o
 cartão e funcionam em **qualquer câmera com RTSP**. Os métodos **3 e 4 rodam dentro da câmera**,
-carregados do cartão SD no boot — precisam de root e são específicos do chip (Anyka AK3918).
+carregados do cartão SD no boot precisam de root e são específicos do chip (Anyka AK3918).
 
-## Começando (método 1 — visualizador)
+## Começando (método 1 - visualizador)
 
 Pré-requisito: `mpv`.
 
@@ -72,10 +72,10 @@ NovoSistemaCam/
 - Acesso RTSP local mapeado e documentado
 - Visualizador de baixa latência funcionando (método 1)
 - Gravador no PC (método 2)  próximo
-- Root via cartão SD (métodos 3 e 4) — fase de pesquisa
+- Root via cartão SD (métodos 3 e 4) - fase de pesquisa
 
 ## Aviso
 
 Projeto para uso em **equipamento próprio**. Mexer em câmeras de terceiros sem autorização
-é ilegal. O acesso à câmera (root/firmware) tem risco de inutilizar o aparelho — os métodos
+é ilegal. O acesso à câmera (root/firmware) tem risco de inutilizar o aparelho - os métodos
 do lado do PC não têm esse risco.
