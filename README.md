@@ -12,13 +12,13 @@ dentro da própria câmera.
 As câmeras Wi-Fi baratas (tipo Yoosee/Anyka) são **presas ao app e à nuvem** do fabricante:
 latência alta, armazenamento limitado ao cartão (que enche em poucos dias) e, muitas vezes,
 mensalidade de nuvem. Este projeto usa o **stream RTSP local** da câmera para devolver esse
-controle ao dono — sem depender da nuvem e, no lado do PC, sem nem mexer na câmera.
+controle ao dono sem depender da nuvem e, no lado do PC, sem nem mexer na câmera.
 
 ## Os 4 métodos
 
 O sistema se divide em dois lados, conforme **onde o código roda**:
 
-### 🖥️ Lado do PC — usa o RTSP pela rede, sem root, sem risco
+### Lado do PC — usa o RTSP pela rede, sem root, sem risco
 
 | # | Método | O que faz | Status |
 |---|--------|-----------|--------|
@@ -69,10 +69,10 @@ NovoSistemaCam/
 
 ## Status atual
 
-- ✅ Acesso RTSP local mapeado e documentado
-- ✅ Visualizador de baixa latência funcionando (método 1)
-- 🚧 Gravador no PC (método 2) — próximo
-- 🔬 Root via cartão SD (métodos 3 e 4) — fase de pesquisa
+- Acesso RTSP local mapeado e documentado
+- Visualizador de baixa latência funcionando (método 1)
+- Gravador no PC (método 2)  próximo
+- Root via cartão SD (métodos 3 e 4) — fase de pesquisa
 
 ## Aviso
 
