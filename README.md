@@ -1,6 +1,6 @@
 # NovoSistemaCam
 
-Sistema próprio para câmeras de segurança Wi-Fi — um substituto aberto para o app e a
+Sistema próprio para câmeras de segurança Wi-Fi um substituto aberto para o app e a
 nuvem de fábrica. A ideia é **sobrepor** um sistema nosso à câmera e ganhar controle total:
 ver com baixa latência, gravar onde a gente quiser e, no nível avançado, rodar o sistema
 dentro da própria câmera.
