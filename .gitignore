@@ -1,0 +1,17 @@
+# Gravações e mídia capturada (não versionar vídeo)
+recordings/
+*.h264
+*.mp4
+*.mkv
+*.wav
+*.m4a
+
+# Ambientes e temporários
+venv/
+__pycache__/
+*.pyc
+*.log
+
+# Lixo de SO
+.DS_Store
+Thumbs.db

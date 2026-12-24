@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Câmera Garagem
+Comment=Visualizador de baixa latência da câmera Yoosee
+Exec=/home/joel-ubuntu/Downloads/camera/camera-view.sh sub
+Icon=camera-video
+Terminal=false
+Categories=AudioVideo;Video;
