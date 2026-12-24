@@ -25,7 +25,7 @@ O sistema se divide em dois lados, conforme **onde o código roda**:
 | 1 | **Webcam sem latência** | Expõe a câmera como webcam virtual (Zoom, Meet, OBS…) | 🟢 base pronta |
 | 2 | **Gravar no PC (NVR)** | Gravação longa no HD, retenção automática, apagar/desapagar, salvar/não salvar | 🟡 em desenvolvimento |
 
-### 📷 Lado da câmera | roda dentro da câmera via cartão SD, precisa root
+###  Lado da câmera | roda dentro da câmera via cartão SD, precisa root
 
 | # | Método | O que faz | Status |
 |---|--------|-----------|--------|
