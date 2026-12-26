@@ -41,7 +41,7 @@ if ! command -v mpv >/dev/null; then
 fi
 
 URL="rtsp://$IP:554/$SPATH"
-echo ">> Câmera em $IP — abrindo $URL ($LABEL)"
+echo ">> Camera em $IP, abrindo $URL ($LABEL)"
 exec mpv \
   --profile=low-latency \
   --rtsp-transport=udp \
@@ -49,5 +49,5 @@ exec mpv \
   --untimed \
   --no-border \
   --keep-open=no \
-  --title="Câmera Garagem — $LABEL" \
+  --title="Camera Garagem $LABEL" \
   "$URL"
