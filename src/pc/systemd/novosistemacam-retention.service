@@ -1,0 +1,6 @@
+[Unit]
+Description=NovoSistemaCam retencao (apaga as gravacoes mais antigas)
+
+[Service]
+Type=oneshot
+ExecStart=__PCDIR__/camera-retention.sh

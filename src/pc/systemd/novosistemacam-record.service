@@ -1,0 +1,13 @@
+[Unit]
+Description=NovoSistemaCam gravador (grava o stream da camera no PC)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=__PCDIR__/camera-record.sh __STREAM__
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=default.target
