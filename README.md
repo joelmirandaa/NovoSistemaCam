@@ -54,6 +54,12 @@ Rode o visualizador. Ele encontra a câmera na rede sozinho, pelo MAC.
 Para usar a câmera como webcam em Zoom, Meet ou OBS, veja [docs/webcam.md](docs/webcam.md).
 Para gravar no PC com retenção e gestão das gravações, veja [docs/gravador.md](docs/gravador.md).
 
+Para um diagnóstico rápido (câmera online, IP, portas, espaço das gravações):
+
+```bash
+./src/pc/camera-status.sh
+```
+
 ## Estrutura do repositório
 
 ```
@@ -73,6 +79,7 @@ NovoSistemaCam/
         ├── camera-record.sh       gravação em blocos no PC
         ├── camera-retention.sh    retenção automática por espaço
         ├── camera-manage.sh       gerir gravações (salvar, apagar, restaurar)
+        ├── camera-status.sh       diagnóstico da câmera e das gravações
         ├── lib/common.sh          funções compartilhadas (descoberta de IP)
         └── Camera-Garagem.desktop atalho clicável
 ```
