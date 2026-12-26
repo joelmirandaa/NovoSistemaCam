@@ -22,7 +22,7 @@ Lado do PC (usa o RTSP pela rede, sem root, sem risco):
 | # | Método | O que faz | Status |
 |---|--------|-----------|--------|
 | 1 | Webcam sem latência | Expõe a câmera como webcam virtual (Zoom, Meet, OBS) | funcionando |
-| 2 | Gravar no PC (NVR) | Gravação longa no HD, retenção automática, apagar/desapagar, salvar/não salvar | em desenvolvimento |
+| 2 | Gravar no PC (NVR) | Gravação longa no HD, retenção automática, apagar/desapagar, salvar/não salvar | funcionando |
 
 Lado da câmera (roda dentro da câmera via cartão SD, precisa root):
 
@@ -52,6 +52,7 @@ Rode o visualizador. Ele encontra a câmera na rede sozinho, pelo MAC.
 ```
 
 Para usar a câmera como webcam em Zoom, Meet ou OBS, veja [docs/webcam.md](docs/webcam.md).
+Para gravar no PC com retenção e gestão das gravações, veja [docs/gravador.md](docs/gravador.md).
 
 ## Estrutura do repositório
 
@@ -63,11 +64,15 @@ NovoSistemaCam/
 │   ├── acesso-rtsp.md   como acessar o stream (portas, URLs, specs)
 │   ├── latencia.md      análise e solução de latência
 │   ├── webcam.md        usar a câmera como webcam virtual
+│   ├── gravador.md      gravar no PC: retenção e gestão
 │   └── roadmap.md       os 4 métodos e as fases do projeto
 └── src/
     └── pc/              código que roda no PC (métodos 1 e 2)
         ├── camera-view.sh         visualizador de baixa latência
         ├── camera-webcam.sh       webcam virtual (v4l2loopback)
+        ├── camera-record.sh       gravação em blocos no PC
+        ├── camera-retention.sh    retenção automática por espaço
+        ├── camera-manage.sh       gerir gravações (salvar, apagar, restaurar)
         ├── lib/common.sh          funções compartilhadas (descoberta de IP)
         └── Camera-Garagem.desktop atalho clicável
 ```
@@ -75,8 +80,8 @@ NovoSistemaCam/
 ## Status atual
 
 - Acesso RTSP local mapeado e documentado
-- Visualizador de baixa latência funcionando (método 1)
-- Gravador no PC (método 2), próximo
+- Visualizador de baixa latência e webcam virtual funcionando (método 1)
+- Gravador no PC com retenção e gestão funcionando (método 2)
 - Root via cartão SD (métodos 3 e 4), fase de pesquisa
 
 ## Aviso
