@@ -23,7 +23,7 @@ Fase 1, lado do PC (atual):
 
 - [x] Mapear e documentar o acesso RTSP
 - [x] Método 1: visualizador de baixa latência (`src/pc/camera-view.sh`)
-- [ ] Método 1: webcam virtual via `v4l2loopback` (usável em Zoom/Meet/OBS)
+- [x] Método 1: webcam virtual via `v4l2loopback` (usável em Zoom/Meet/OBS)
 - [ ] Método 2: gravador no PC
   - [ ] Gravação contínua em blocos (por exemplo, 10 minutos)
   - [ ] Retenção automática por espaço em disco

@@ -21,7 +21,7 @@ Lado do PC (usa o RTSP pela rede, sem root, sem risco):
 
 | # | Método | O que faz | Status |
 |---|--------|-----------|--------|
-| 1 | Webcam sem latência | Expõe a câmera como webcam virtual (Zoom, Meet, OBS) | base pronta |
+| 1 | Webcam sem latência | Expõe a câmera como webcam virtual (Zoom, Meet, OBS) | funcionando |
 | 2 | Gravar no PC (NVR) | Gravação longa no HD, retenção automática, apagar/desapagar, salvar/não salvar | em desenvolvimento |
 
 Lado da câmera (roda dentro da câmera via cartão SD, precisa root):
@@ -51,6 +51,8 @@ Rode o visualizador. Ele encontra a câmera na rede sozinho, pelo MAC.
 ./src/pc/camera-view.sh main   # stream principal 720p
 ```
 
+Para usar a câmera como webcam em Zoom, Meet ou OBS, veja [docs/webcam.md](docs/webcam.md).
+
 ## Estrutura do repositório
 
 ```
@@ -60,10 +62,13 @@ NovoSistemaCam/
 │   ├── hardware.md      a câmera por dentro (SoC Anyka, placa, PTZ)
 │   ├── acesso-rtsp.md   como acessar o stream (portas, URLs, specs)
 │   ├── latencia.md      análise e solução de latência
+│   ├── webcam.md        usar a câmera como webcam virtual
 │   └── roadmap.md       os 4 métodos e as fases do projeto
 └── src/
     └── pc/              código que roda no PC (métodos 1 e 2)
         ├── camera-view.sh         visualizador de baixa latência
+        ├── camera-webcam.sh       webcam virtual (v4l2loopback)
+        ├── lib/common.sh          funções compartilhadas (descoberta de IP)
         └── Camera-Garagem.desktop atalho clicável
 ```
 
