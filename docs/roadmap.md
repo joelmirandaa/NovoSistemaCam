@@ -29,6 +29,7 @@ Fase 1, lado do PC (atual):
   - [x] Retenção automática por espaço em disco
   - [x] Apagar e desapagar (lixeira, não apaga de verdade)
   - [x] Salvar e não salvar (marcar trecho como protegido)
+  - [x] Rodar como serviço (auto-start no boot, retenção por timer)
   - [ ] Opcional: gravar só com detecção de movimento
 
 Fase 2, lado da câmera (pesquisa):
