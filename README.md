@@ -110,8 +110,7 @@ NovoSistemaCam/
         ├── install-service.sh     instala as funções como serviço
         ├── systemd/               units do systemd (gravador, retenção, movimento)
         ├── lib/common.sh          funções compartilhadas (descoberta de IP)
-        ├── NovoSistemaCam.desktop atalho do painel
-        └── Camera-Garagem.desktop atalho de ver ao vivo
+        └── NovoSistemaCam.desktop atalho do painel
 ```
 
 ## Status atual

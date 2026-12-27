@@ -1,8 +1,0 @@
-[Desktop Entry]
-Type=Application
-Name=Camera Garagem (ao vivo)
-Comment=Visualizador de baixa latencia da camera Yoosee
-Exec=__PCDIR__/camera-view.sh sub
-Icon=camera-video
-Terminal=false
-Categories=AudioVideo;Video;

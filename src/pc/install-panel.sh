@@ -3,8 +3,8 @@
 # NovoSistemaCam aparece na lista de apps e abre com dois cliques.
 #
 # Uso:
-#   ./install-panel.sh            # instala o atalho do painel (e o de ver ao vivo)
-#   ./install-panel.sh --remove   # remove os atalhos
+#   ./install-panel.sh            # instala o atalho do painel no menu
+#   ./install-panel.sh --remove   # remove o atalho
 set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 DEST="${XDG_DATA_HOME:-$HOME/.local/share}/applications"
@@ -29,10 +29,12 @@ command -v zenity >/dev/null || echo "Aviso: zenity (alternativa) nao encontrado
 # garante que os scripts sao executaveis
 chmod +x "$HERE"/*.sh "$HERE"/*.py 2>/dev/null || true
 
+# o painel ja tem o botao de ver ao vivo, entao instala so um atalho.
+# o --remove ainda apaga o atalho antigo de ver ao vivo, se existir.
 mkdir -p "$DEST"
+rm -f "$LIVE"
 sed -e "s#__PCDIR__#$HERE#g" "$HERE/NovoSistemaCam.desktop" > "$PANEL"
-sed -e "s#__PCDIR__#$HERE#g" "$HERE/Camera-Garagem.desktop" > "$LIVE"
-chmod +x "$PANEL" "$LIVE"
+chmod +x "$PANEL"
 
 command -v update-desktop-database >/dev/null && update-desktop-database "$DEST" 2>/dev/null || true
 
