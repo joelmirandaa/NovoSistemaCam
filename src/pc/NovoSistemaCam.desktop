@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=NovoSistemaCam
+Comment=Painel da camera: ver ao vivo, webcam, gravar, movimento, gravacoes
+Exec=__PCDIR__/camera-panel.sh
+Icon=camera-video
+Terminal=false
+Categories=AudioVideo;Video;
