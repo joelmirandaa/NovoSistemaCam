@@ -22,7 +22,7 @@ Lado do PC (usa o RTSP pela rede, sem root, sem risco):
 | # | Método | O que faz | Status |
 |---|--------|-----------|--------|
 | 1 | Webcam sem latência | Expõe a câmera como webcam virtual (Zoom, Meet, OBS) | funcionando |
-| 2 | Gravar no PC (NVR) | Gravação longa no HD, retenção automática, apagar/desapagar, salvar/não salvar | funcionando |
+| 2 | Gravar no PC (NVR) | Gravação longa no HD, retenção automática, apagar/restaurar, salvar/não salvar | funcionando |
 
 Lado da câmera (roda dentro da câmera via cartão SD, precisa root):
 
