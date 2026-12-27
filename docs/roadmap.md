@@ -31,7 +31,7 @@ Fase 1, lado do PC (atual):
   - [x] Salvar e não salvar (marcar trecho como protegido)
   - [x] Rodar como serviço (auto-start no boot, retenção por timer)
   - [x] Opcional: detecção de movimento (registra evento e snapshot)
-  - [ ] Opcional: gravar o clipe de vídeo do movimento, não só o snapshot
+  - [x] Opcional: gravar o clipe de vídeo do movimento, com pré-roll
 
 Fase 2, lado da câmera (pesquisa):
 
