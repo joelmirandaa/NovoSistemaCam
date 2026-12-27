@@ -85,7 +85,7 @@ NovoSistemaCam/
         ├── camera-manage.sh       gerir gravações (salvar, apagar, restaurar)
         ├── camera-status.sh       diagnóstico da câmera e das gravações
         ├── install-service.sh     instala gravador e retenção como serviço
-        ├── systemd/               units do systemd (gravador e retenção)
+        ├── systemd/               units do systemd (gravador, retenção, movimento)
         ├── lib/common.sh          funções compartilhadas (descoberta de IP)
         └── Camera-Garagem.desktop atalho clicável
 ```
