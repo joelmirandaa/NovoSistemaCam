@@ -25,23 +25,34 @@ RUNDIR = os.path.join(os.environ.get("XDG_RUNTIME_DIR", "/tmp"), "novosistemacam
 os.makedirs(RUNDIR, exist_ok=True)
 
 CSS = b"""
-window { background: #15161a; }
-.titulo { font-size: 16px; font-weight: bold; color: #f2f3f5; }
-.modo { font-size: 13px; color: #aeb3bb; }
+window { background: #0f1014; }
+.titulo { font-size: 17px; font-weight: 800; color: #f4f5f7; }
+.subtitulo { font-size: 12px; color: #8b909b; }
+.pill { background: #22252e; color: #c7ccd6; border-radius: 999px;
+        padding: 3px 12px; font-size: 12px; font-weight: 600; }
+.online { color: #46d369; font-weight: 700; }
+.offline { color: #e0483d; font-weight: 700; }
 .video { background: #000000; }
-.aviso { font-size: 15px; color: #c9ced6; }
-.barra { background: #1d1f26; padding: 8px; border-top: 1px solid #2a2d36; }
-.acao { background: #2a2d36; color: #e6e8ec; border: none; border-radius: 8px;
-        padding: 8px 12px; margin: 0 3px; }
-.acao:hover { background: #343845; }
+.aviso { color: #c9ced6; font-size: 15px; background: rgba(0,0,0,0.65);
+         border-radius: 10px; padding: 12px 18px; }
+.barra { background: #14161c; border-top: 1px solid #262a34; padding: 10px 14px; }
+.sep { background: #262a34; min-width: 1px; margin: 4px 8px; }
+.tool { background: transparent; border: none; border-radius: 10px;
+        padding: 7px 12px; margin: 0 2px; color: #cfd4de; }
+.tool:hover { background: #20242e; color: #ffffff; }
+.tool .toollabel { font-size: 11px; color: inherit; }
 .on { background: #2f6fed; color: #ffffff; }
-.on:hover { background: #3b79f0; }
+.on:hover { background: #3b79f0; color: #ffffff; }
 .rec { background: #e0483d; color: #ffffff; }
-.rec:hover { background: #ea5349; }
-.lateral { background: #1a1c22; border-left: 1px solid #2a2d36; }
-.dot_on { color: #46d369; font-size: 16px; }
-.dot_off { color: #e0483d; font-size: 16px; }
-textview, textview text { background: #15161a; color: #d7dbe2; }
+.rec:hover { background: #ea5349; color: #ffffff; }
+.lateral { background: #14161c; border-left: 1px solid #262a34; }
+.latitulo { font-size: 14px; font-weight: 700; color: #f4f5f7; }
+.xbtn { background: transparent; border: none; color: #9aa0ab; padding: 4px 10px; }
+.xbtn:hover { background: #20242e; color: #ffffff; border-radius: 8px; }
+.latbtn { background: #22252e; color: #e6e8ec; border: none; border-radius: 8px;
+          padding: 8px 10px; margin: 2px 10px; }
+.latbtn:hover { background: #2c303b; }
+textview, textview text { background: #0f1014; color: #d7dbe2; font-family: monospace; }
 """
 
 
@@ -56,11 +67,12 @@ def shell(cmd):
 class Panel(Gtk.Window):
     def __init__(self):
         super().__init__(title="NovoSistemaCam")
-        self.set_default_size(960, 640)
+        self.set_default_size(1024, 680)
         self.set_icon_name("camera-video")
 
         self.ip = None
         self.procs = {"view": None, "webcam": None, "record": None, "motion": None}
+        self.btn = {}
 
         style = Gtk.CssProvider()
         style.load_from_data(CSS)
@@ -69,72 +81,112 @@ class Panel(Gtk.Window):
 
         root = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
         self.add(root)
+        root.pack_start(self._build_header(), False, False, 0)
 
-        # cabecalho
-        head = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
-        head.set_margin_top(8); head.set_margin_bottom(8)
-        head.set_margin_start(12); head.set_margin_end(12)
-        titulo = Gtk.Label(label="NovoSistemaCam"); titulo.get_style_context().add_class("titulo")
-        head.pack_start(titulo, False, False, 0)
-        self.modo = Gtk.Label(label="iniciando..."); self.modo.get_style_context().add_class("modo")
-        head.pack_start(self.modo, False, False, 8)
-        self.dot = Gtk.Label(label="●"); self.dot.get_style_context().add_class("dot_off")
-        head.pack_end(self.dot, False, False, 0)
-        self.dot_txt = Gtk.Label(label="procurando camera"); self.dot_txt.get_style_context().add_class("modo")
-        head.pack_end(self.dot_txt, False, False, 4)
-        root.pack_start(head, False, False, 0)
-
-        # area central: video + painel lateral
         meio = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL)
         root.pack_start(meio, True, True, 0)
+        meio.pack_start(self._build_video(), True, True, 0)
+        meio.pack_start(self._build_lateral(), False, False, 0)
 
-        self.overlay = Gtk.Overlay()
-        self.video = Gtk.DrawingArea(); self.video.get_style_context().add_class("video")
-        self.overlay.add(self.video)
-        self.aviso = Gtk.Label(label="Procurando a camera na rede..."); self.aviso.get_style_context().add_class("aviso")
-        self.overlay.add_overlay(self.aviso)
-        meio.pack_start(self.overlay, True, True, 0)
-
-        self.revealer = Gtk.Revealer()
-        self.revealer.set_transition_type(Gtk.RevealerTransitionType.SLIDE_LEFT)
-        lateral = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
-        lateral.get_style_context().add_class("lateral")
-        lateral.set_size_request(360, -1)
-        topo_lat = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL)
-        self.lat_titulo = Gtk.Label(label=""); self.lat_titulo.get_style_context().add_class("titulo")
-        self.lat_titulo.set_margin_start(10); self.lat_titulo.set_margin_top(8)
-        topo_lat.pack_start(self.lat_titulo, False, False, 0)
-        fechar = Gtk.Button(label="x"); fechar.get_style_context().add_class("acao")
-        fechar.set_margin_top(6); fechar.set_margin_end(6)
-        fechar.connect("clicked", lambda *_: self.revealer.set_reveal_child(False))
-        topo_lat.pack_end(fechar, False, False, 0)
-        lateral.pack_start(topo_lat, False, False, 0)
-        self.lat_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
-        sc = Gtk.ScrolledWindow(); sc.add(self.lat_box)
-        lateral.pack_start(sc, True, True, 0)
-        self.revealer.add(lateral)
-        meio.pack_start(self.revealer, False, False, 0)
-
-        # barra de botoes
-        barra = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=4)
-        barra.get_style_context().add_class("barra")
-        barra.set_halign(Gtk.Align.CENTER)
-        self.btn = {}
-        def addbtn(key, rotulo, cb):
-            b = Gtk.Button(label=rotulo); b.get_style_context().add_class("acao")
-            b.connect("clicked", cb); barra.pack_start(b, False, False, 0); self.btn[key] = b
-        addbtn("view", "Ver ao vivo", lambda *_: self.start_view())
-        addbtn("webcam", "Webcam", lambda *_: self.toggle("webcam"))
-        addbtn("record", "Gravar", lambda *_: self.toggle("record"))
-        addbtn("motion", "Movimento", lambda *_: self.toggle("motion"))
-        addbtn("open", "Abrir gravacoes", lambda *_: self.open_recordings())
-        addbtn("manage", "Gerenciar", lambda *_: self.panel_manage())
-        addbtn("status", "Status", lambda *_: self.panel_status())
-        addbtn("svc", "Servicos", lambda *_: self.panel_services())
-        root.pack_start(barra, False, False, 0)
+        root.pack_start(self._build_barra(), False, False, 0)
 
         self.connect("destroy", self.on_quit)
         self.video.connect("realize", lambda *_: self.boot())
+
+    # --- construcao da interface ---------------------------------------------
+    def _build_header(self):
+        head = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
+        head.set_margin_top(10); head.set_margin_bottom(10)
+        head.set_margin_start(16); head.set_margin_end(16)
+
+        tit = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        l1 = Gtk.Label(label="NovoSistemaCam", xalign=0); l1.get_style_context().add_class("titulo")
+        l2 = Gtk.Label(label="Camera da garagem", xalign=0); l2.get_style_context().add_class("subtitulo")
+        tit.pack_start(l1, False, False, 0); tit.pack_start(l2, False, False, 0)
+        head.pack_start(tit, False, False, 0)
+
+        self.modo = Gtk.Label(label="iniciando"); self.modo.get_style_context().add_class("pill")
+        head.pack_start(self.modo, False, False, 10)
+
+        self.online = Gtk.Label(label="●  procurando")
+        self.online.get_style_context().add_class("offline")
+        head.pack_end(self.online, False, False, 0)
+        return head
+
+    def _build_video(self):
+        self.overlay = Gtk.Overlay()
+        self.video = Gtk.DrawingArea(); self.video.get_style_context().add_class("video")
+        self.overlay.add(self.video)
+        self.aviso = Gtk.Label(label="Procurando a camera na rede...")
+        self.aviso.get_style_context().add_class("aviso")
+        self.aviso.set_halign(Gtk.Align.CENTER); self.aviso.set_valign(Gtk.Align.CENTER)
+        self.overlay.add_overlay(self.aviso)
+        return self.overlay
+
+    def _build_lateral(self):
+        self.revealer = Gtk.Revealer()
+        self.revealer.set_transition_type(Gtk.RevealerTransitionType.SLIDE_LEFT)
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
+        box.get_style_context().add_class("lateral")
+        box.set_size_request(380, -1)
+
+        topo = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL)
+        topo.set_margin_top(10); topo.set_margin_start(12); topo.set_margin_end(8)
+        self.lat_titulo = Gtk.Label(label="", xalign=0); self.lat_titulo.get_style_context().add_class("latitulo")
+        topo.pack_start(self.lat_titulo, True, True, 0)
+        fechar = Gtk.Button(); fechar.get_style_context().add_class("xbtn")
+        fechar.set_image(Gtk.Image.new_from_icon_name("window-close-symbolic", Gtk.IconSize.BUTTON))
+        fechar.set_always_show_image(True)
+        fechar.connect("clicked", lambda *_: self.revealer.set_reveal_child(False))
+        topo.pack_end(fechar, False, False, 0)
+        box.pack_start(topo, False, False, 0)
+
+        self.lat_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
+        sc = Gtk.ScrolledWindow(); sc.add(self.lat_box)
+        box.pack_start(sc, True, True, 0)
+        self.revealer.add(box)
+        return self.revealer
+
+    def _tool(self, key, icon, label, cb):
+        b = Gtk.Button(); b.get_style_context().add_class("tool")
+        col = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=3)
+        img = Gtk.Image.new_from_icon_name(icon, Gtk.IconSize.LARGE_TOOLBAR)
+        img.set_pixel_size(22)
+        lab = Gtk.Label(label=label); lab.get_style_context().add_class("toollabel")
+        col.pack_start(img, False, False, 0); col.pack_start(lab, False, False, 0)
+        b.add(col)
+        b.connect("clicked", cb)
+        self.btn[key] = b
+        return b
+
+    def _build_barra(self):
+        barra = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=2)
+        barra.get_style_context().add_class("barra")
+
+        esq = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=2)
+        esq.pack_start(self._tool("view", "video-display-symbolic", "Ao vivo",
+                                  lambda *_: self.start_view()), False, False, 0)
+        esq.pack_start(self._tool("webcam", "camera-web-symbolic", "Webcam",
+                                  lambda *_: self.toggle("webcam")), False, False, 0)
+        esq.pack_start(self._tool("record", "media-record-symbolic", "Gravar",
+                                  lambda *_: self.toggle("record")), False, False, 0)
+        esq.pack_start(self._tool("motion", "find-location-symbolic", "Movimento",
+                                  lambda *_: self.toggle("motion")), False, False, 0)
+        barra.pack_start(esq, False, False, 0)
+
+        barra.pack_start(Gtk.Box(), True, True, 0)  # espaco flexivel no meio
+
+        dir_ = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=2)
+        dir_.pack_start(self._tool("open", "folder-symbolic", "Gravacoes",
+                                   lambda *_: self.open_recordings()), False, False, 0)
+        dir_.pack_start(self._tool("manage", "view-list-symbolic", "Gerenciar",
+                                   lambda *_: self.panel_manage()), False, False, 0)
+        dir_.pack_start(self._tool("status", "dialog-information-symbolic", "Status",
+                                   lambda *_: self.panel_status()), False, False, 0)
+        dir_.pack_start(self._tool("svc", "emblem-system-symbolic", "Servicos",
+                                   lambda *_: self.panel_services()), False, False, 0)
+        barra.pack_start(dir_, False, False, 0)
+        return barra
 
     # --- ciclo de vida -------------------------------------------------------
     def boot(self):
@@ -171,10 +223,10 @@ class Panel(Gtk.Window):
         return True
 
     def _set_online(self, ok):
-        ctx = self.dot.get_style_context()
-        ctx.remove_class("dot_on"); ctx.remove_class("dot_off")
-        ctx.add_class("dot_on" if ok else "dot_off")
-        self.dot_txt.set_text("camera online" if ok else "camera offline")
+        ctx = self.online.get_style_context()
+        ctx.remove_class("online"); ctx.remove_class("offline")
+        ctx.add_class("online" if ok else "offline")
+        self.online.set_text("●  online" if ok else "●  offline")
         return False
 
     # --- processos -----------------------------------------------------------
@@ -212,7 +264,6 @@ class Panel(Gtk.Window):
             "mpv", "--wid=%d" % xid, "--rtsp-transport=udp", "--profile=low-latency",
             "--no-cache", "--untimed", "--no-osc", "--no-border", "--really-quiet",
             "--no-input-default-bindings", "--cursor-autohide=no", url])
-        self.set_modo("ao vivo")
         self.update_ui()
 
     def toggle(self, key):
@@ -220,8 +271,6 @@ class Panel(Gtk.Window):
             self._kill(key)
             self.update_ui()
             return
-        if not self.ip and key != "motion":
-            self.set_modo("camera offline")
         if key == "webcam":
             self._spawn("webcam", [os.path.join(HERE, "camera-webcam.sh"), "main"])
         elif key == "record":
@@ -240,9 +289,7 @@ class Panel(Gtk.Window):
                     tail = "".join(f.readlines()[-6:])
             except Exception:
                 pass
-            self.set_modo("%s nao iniciou" % key)
-            if tail:
-                self._msg_lateral(key, tail)
+            self._msg_lateral("%s nao iniciou" % key, tail or "Sem detalhes no log.")
         self.update_ui()
         return False
 
@@ -257,7 +304,7 @@ class Panel(Gtk.Window):
         tv = Gtk.TextView(); tv.set_editable(False); tv.set_monospace(True)
         tv.set_wrap_mode(Gtk.WrapMode.WORD_CHAR)
         tv.get_buffer().set_text(texto)
-        tv.set_margin_start(10); tv.set_margin_end(10)
+        tv.set_margin_start(12); tv.set_margin_end(12)
         self.lat_box.pack_start(tv, True, True, 0)
         self.lat_box.show_all()
         self.revealer.set_reveal_child(True)
@@ -271,12 +318,13 @@ class Panel(Gtk.Window):
         self._clear_lateral()
         est = shell("systemctl --user is-active novosistemacam-record.service 2>/dev/null")
         estm = shell("systemctl --user is-active novosistemacam-motion.service 2>/dev/null")
-        lbl = Gtk.Label(label="gravador: %s    movimento: %s" % (est or "-", estm or "-"))
-        lbl.get_style_context().add_class("modo"); lbl.set_margin_start(10)
-        self.lat_box.pack_start(lbl, False, False, 4)
+        lbl = Gtk.Label(label="gravador: %s    movimento: %s" % (est or "-", estm or "-"), xalign=0)
+        lbl.get_style_context().add_class("subtitulo")
+        lbl.set_margin_start(12); lbl.set_margin_top(4); lbl.set_margin_bottom(4)
+        self.lat_box.pack_start(lbl, False, False, 0)
+
         def svc(rotulo, cmd):
-            b = Gtk.Button(label=rotulo); b.get_style_context().add_class("acao")
-            b.set_margin_start(10); b.set_margin_end(10)
+            b = Gtk.Button(label=rotulo); b.get_style_context().add_class("latbtn")
             b.connect("clicked", lambda *_: (shell(cmd), self.panel_services()))
             self.lat_box.pack_start(b, False, False, 0)
         svc("Instalar servicos", "'%s' main" % os.path.join(HERE, "install-service.sh"))
@@ -302,14 +350,15 @@ class Panel(Gtk.Window):
         tree = Gtk.TreeView(model=store)
         for i, col in enumerate(("Pasta", "Arquivo")):
             tree.append_column(Gtk.TreeViewColumn(col, Gtk.CellRendererText(), text=i))
-        sc = Gtk.ScrolledWindow(); sc.set_min_content_height(260); sc.add(tree)
+        sc = Gtk.ScrolledWindow(); sc.set_min_content_height(300); sc.add(tree)
+        sc.set_margin_start(10); sc.set_margin_end(10)
         self.lat_box.pack_start(sc, True, True, 0)
 
         def selected():
             model, it = tree.get_selection().get_selected()
             return (model[it][0], model[it][1]) if it else (None, None)
 
-        def act(cmd_fmt, verb):
+        def act(verb):
             pasta, name = selected()
             if not name:
                 return
@@ -321,16 +370,16 @@ class Panel(Gtk.Window):
             if name:
                 self._spawn("play", ["mpv", os.path.join(REC_DIR, pasta, name)])
 
-        linha = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=4)
-        linha.set_margin_start(8); linha.set_margin_end(8)
+        linha = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=4, homogeneous=True)
+        linha.set_margin_start(10); linha.set_margin_end(10); linha.set_margin_bottom(6)
         for rotulo, fn in (("Ver", ver),
-                           ("Salvar", lambda: act(None, "save")),
-                           ("Lixeira", lambda: act(None, "trash")),
-                           ("Restaurar", lambda: act(None, "restore"))):
-            b = Gtk.Button(label=rotulo); b.get_style_context().add_class("acao")
+                           ("Salvar", lambda: act("save")),
+                           ("Lixeira", lambda: act("trash")),
+                           ("Restaurar", lambda: act("restore"))):
+            b = Gtk.Button(label=rotulo); b.get_style_context().add_class("latbtn")
             b.connect("clicked", lambda _w, f=fn: f())
             linha.pack_start(b, True, True, 0)
-        self.lat_box.pack_start(linha, False, False, 4)
+        self.lat_box.pack_start(linha, False, False, 0)
         self.lat_box.show_all()
         self.revealer.set_reveal_child(True)
 
@@ -339,26 +388,19 @@ class Panel(Gtk.Window):
         subprocess.Popen(["xdg-open", REC_DIR], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
     # --- estado visual -------------------------------------------------------
-    def set_modo(self, txt):
-        self.modo.set_text(txt)
-
     def update_ui(self):
         for key, on_class in (("webcam", "on"), ("record", "rec"), ("motion", "on")):
-            b = self.btn[key]
-            ctx = b.get_style_context()
-            base = {"webcam": "Webcam", "record": "Gravar", "motion": "Movimento"}[key]
+            ctx = self.btn[key].get_style_context()
             if self._alive(key):
                 ctx.add_class(on_class)
-                b.set_label(base + ": ligado")
             else:
                 ctx.remove_class(on_class)
-                b.set_label(base)
         modos = []
         if self._alive("webcam"): modos.append("webcam")
         if self._alive("record"): modos.append("gravando")
         if self._alive("motion"): modos.append("movimento")
         if self._alive("view") and not modos: modos.append("ao vivo")
-        self.set_modo(", ".join(modos) if modos else "parado")
+        self.modo.set_text(("  ".join(modos)) if modos else "parado")
 
     def on_quit(self, *_):
         for k in list(self.procs):
