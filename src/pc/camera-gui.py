@@ -130,6 +130,8 @@ class Panel(Gtk.Window):
         # (Dentro de um Overlay o socket nao aceita a janela do mpv.)
         box = Gtk.Box(); box.get_style_context().add_class("video")
         self.video = Gtk.Socket()
+        # Sem isto, o socket se autodestroi quando o mpv sai e o video nunca volta.
+        self.video.connect("plug-removed", lambda *_: True)
         box.pack_start(self.video, True, True, 0)
         return box
 
@@ -187,6 +189,8 @@ class Panel(Gtk.Window):
         barra.pack_start(Gtk.Box(), True, True, 0)  # espaco flexivel no meio
 
         dir_ = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=2)
+        dir_.pack_start(self._tool("refresh", "view-refresh-symbolic", "Atualizar",
+                                   lambda *_: self.refresh()), False, False, 0)
         dir_.pack_start(self._tool("open", "folder-symbolic", "Gravacoes",
                                    lambda *_: self.open_recordings()), False, False, 0)
         dir_.pack_start(self._tool("manage", "view-list-symbolic", "Gerenciar",
@@ -289,12 +293,46 @@ class Panel(Gtk.Window):
             stdout=log, stderr=subprocess.STDOUT, start_new_session=True, env=env)
         self.update_ui()
 
+    def refresh(self):
+        # Religa tudo: util se algo travou ou se a camera trocou de IP.
+        self._kill("view")
+        self.modo.set_text("atualizando")
+        threading.Thread(target=self._discover, daemon=True).start()
+
+    def _webcam_ready(self):
+        return "NovoSistemaCam" in shell("v4l2-ctl --list-devices 2>/dev/null")
+
+    def _ensure_webcam(self):
+        # A webcam virtual depende do modulo v4l2loopback. Se nao estiver pronto,
+        # oferece carregar na hora (pede senha uma vez, via pkexec).
+        if self._webcam_ready():
+            return True
+        d = Gtk.MessageDialog(transient_for=self, modal=True,
+                              message_type=Gtk.MessageType.QUESTION,
+                              buttons=Gtk.ButtonsType.YES_NO,
+                              text="A webcam virtual precisa carregar um modulo do sistema.")
+        d.format_secondary_text("Isso pede a sua senha uma vez. Carregar agora?")
+        resp = d.run(); d.destroy()
+        if resp != Gtk.ResponseType.YES:
+            return False
+        rc = subprocess.call(["pkexec", "modprobe", "v4l2loopback",
+                              "card_label=NovoSistemaCam", "exclusive_caps=1"])
+        if rc != 0 or not self._webcam_ready():
+            self._msg_lateral("Webcam", "Nao consegui preparar a webcam virtual.\n\n"
+                              "Se faltar o modulo, instale uma vez:\n"
+                              "sudo apt install -y v4l2loopback-dkms v4l-utils")
+            return False
+        return True
+
     def toggle(self, key):
         if self._alive(key):
             self._kill(key)
             self.update_ui()
             return
         if key == "webcam":
+            if not self._ensure_webcam():
+                self.update_ui()
+                return
             self._spawn("webcam", [os.path.join(HERE, "camera-webcam.sh"), "main"])
         elif key == "record":
             self._spawn("record", [os.path.join(HERE, "camera-record.sh"), "main"])
