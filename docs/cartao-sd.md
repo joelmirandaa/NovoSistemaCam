@@ -40,7 +40,13 @@ Guarde o backup fora da câmera, em lugar seguro, antes de seguir.
 
 A ideia é colocar no cartão o arquivo que o firmware procura no boot e fazer ele rodar um script
 nosso. O nome e o caminho exatos do arquivo dependem do firmware desta câmera, e é o que precisa ser
-descoberto e validado.
+descoberto e validado. O passo a passo pretendido:
+
+1. Formatar o cartão em FAT32 no PC.
+2. Gravar na raiz do cartão o arquivo de autorun que o firmware executa no boot (nome a validar).
+3. Inserir o cartão na câmera e religar. No boot, o firmware roda o nosso script.
+4. O script sobe um acesso (por exemplo telnet ou um shell de debug) e registra que rodou.
+5. Do PC, conectar nesse acesso para confirmar o root.
 
 Estrutura pretendida do cartão:
 
@@ -80,6 +86,18 @@ método 2 (gravar no PC) não cobre.
 ```
 # a validar: como gravar em blocos no cartao e aplicar retencao no espaco do cartao
 ```
+
+## Visão: juntar tudo numa webcam que se move
+
+A meta de longo prazo é combinar os dois lados. Com root pelo cartão (o host), a câmera passa a aceitar
+comandos nossos para os motores (pan/tilt), o LED e o infravermelho. Pela rede Wi-Fi, o PC já recebe o
+vídeo e expõe a webcam virtual (método 1). Juntando os dois, a webcam do PC passa a também se mover e ter
+IR controlável: dá para apontar a câmera, ligar o IR à noite e, mais à frente, fazer ela seguir o
+movimento. O painel ganha as setas de mover e o botão de LED/IR assim que esse canal de controle existir.
+
+Um passo além, de hardware, é o USB: soldar uma plaquinha adaptadora para expor um conector USB e usar a
+câmera como webcam USB (UVC), com latência quase zero. É um upgrade futuro, com solda e root, e rende
+pouco perto do que a rede já entrega. Os detalhes estão em [hardware.md](hardware.md).
 
 ## Resgate (se travar)
 

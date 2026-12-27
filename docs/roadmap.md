@@ -42,6 +42,13 @@ Fase 2, lado da câmera (pesquisa). Guia em [cartao-sd.md](cartao-sd.md):
 - [ ] Método 4: gravação standalone no cartão
 - [ ] Resgate: acesso serial UART documentado
 
+Fase 3, futuro (ideias, depois do root):
+
+- [ ] Controle de motor (pan/tilt), LED e infravermelho (via root, ou engenharia reversa da porta 5000)
+- [ ] Webcam que se move: juntar o controle na câmera com o vídeo por Wi-Fi (método 1)
+- [ ] Seguir o movimento (tracking) de forma automática
+- [ ] Upgrade de hardware: adaptador USB soldado para webcam USB (UVC) com latência quase zero
+
 ## Decisões de arquitetura
 
 - Armazenamento primário no PC. O cartão enche rápido, cerca de 3 dias. Um HD de 500 GB a 1 TB grava
@@ -51,6 +58,9 @@ Fase 2, lado da câmera (pesquisa). Guia em [cartao-sd.md](cartao-sd.md):
   é mais seguro que reescrever o firmware inteiro.
 - PC primeiro. Os métodos 1 e 2 não têm risco e funcionam em qualquer câmera com RTSP, por isso vêm
   antes do trabalho de root.
+- Controle e USB são fase pós-root. Mover a câmera, o LED e o IR dependem de um canal de controle que
+  só o root abre (ou a engenharia reversa do protocolo da porta 5000). O USB como webcam exige solda e
+  também root. Ficam documentados como futuro; a latência já está resolvida pela rede no método 1.
 
 ## Veja também
 

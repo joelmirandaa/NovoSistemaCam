@@ -51,6 +51,13 @@ Capturado do stream local via UDP:
 Para menor latência, prefira o substream. A resolução menor decodifica mais rápido e o keyframe mais
 frequente faz a imagem iniciar e recuperar mais cedo.
 
+## USB: ideia futura para latência quase zero
+
+Em teoria, expor a câmera como webcam USB (UVC) daria latência quase zero, por cortar a rede e o RTSP.
+Na prática esta câmera não tem entrada USB de dados, e o ganho sobre o que já temos seria pequeno: o
+método 1 pela rede já fica abaixo de 0,5 segundo. Por isso o USB fica como upgrade futuro, com solda e
+root. Os detalhes estão em [hardware.md](hardware.md).
+
 ## Veja também
 
 - [acesso-rtsp.md](acesso-rtsp.md) - as URLs e por que só UDP funciona.
