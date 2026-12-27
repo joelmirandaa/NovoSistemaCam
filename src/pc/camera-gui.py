@@ -90,8 +90,20 @@ class Panel(Gtk.Window):
 
         root.pack_start(self._build_barra(), False, False, 0)
 
+        self._fs = False
         self.connect("destroy", self.on_quit)
+        self.connect("key-press-event", self._on_key)
         self.video.connect("realize", lambda *_: self.boot())
+
+    def _on_key(self, _w, ev):
+        if ev.keyval == Gdk.KEY_F11:
+            self.unfullscreen() if self._fs else self.fullscreen()
+            self._fs = not self._fs
+            return True
+        if ev.keyval == Gdk.KEY_Escape and self._fs:
+            self.unfullscreen(); self._fs = False
+            return True
+        return False
 
     # --- construcao da interface ---------------------------------------------
     def _build_header(self):
@@ -114,8 +126,9 @@ class Panel(Gtk.Window):
         return head
 
     def _build_video(self):
-        self.overlay = Gtk.Overlay()
-        self.video = Gtk.DrawingArea(); self.video.get_style_context().add_class("video")
+        self.overlay = Gtk.Overlay(); self.overlay.get_style_context().add_class("video")
+        # Gtk.Socket (X11) para embutir o mpv dentro da janela de forma confiavel.
+        self.video = Gtk.Socket()
         self.overlay.add(self.video)
         self.aviso = Gtk.Label(label="Procurando a camera na rede...")
         self.aviso.get_style_context().add_class("aviso")
@@ -258,12 +271,18 @@ class Panel(Gtk.Window):
         if not self.ip:
             return
         self._kill("view")
-        xid = self.video.get_window().get_xid()
+        wid = self.video.get_id()
         url = "rtsp://%s:554/onvif2" % self.ip
-        self._spawn("view", [
-            "mpv", "--wid=%d" % xid, "--rtsp-transport=udp", "--profile=low-latency",
-            "--no-cache", "--untimed", "--no-osc", "--no-border", "--really-quiet",
-            "--no-input-default-bindings", "--cursor-autohide=no", url])
+        # Forca o mpv no X11 (o --wid e X11); sem isso ele abre janela propria no Wayland.
+        env = dict(os.environ)
+        env.pop("WAYLAND_DISPLAY", None)
+        env.setdefault("DISPLAY", ":0")
+        log = open(os.path.join(RUNDIR, "view.log"), "wb")
+        self.procs["view"] = subprocess.Popen([
+            "mpv", "--wid=%d" % wid, "--gpu-context=x11egl", "--rtsp-transport=udp",
+            "--profile=low-latency", "--no-cache", "--untimed", "--no-osc", "--no-border",
+            "--no-input-default-bindings", "--cursor-autohide=no", "--msg-level=all=error", url],
+            stdout=log, stderr=subprocess.STDOUT, start_new_session=True, env=env)
         self.update_ui()
 
     def toggle(self, key):
@@ -401,6 +420,11 @@ class Panel(Gtk.Window):
         if self._alive("motion"): modos.append("movimento")
         if self._alive("view") and not modos: modos.append("ao vivo")
         self.modo.set_text(("  ".join(modos)) if modos else "parado")
+        if self._alive("view"):
+            self.aviso.hide()
+        else:
+            self.aviso.set_text("Camera offline" if not self.ip else "Parado. Clique em Ao vivo.")
+            self.aviso.show()
 
     def on_quit(self, *_):
         for k in list(self.procs):
