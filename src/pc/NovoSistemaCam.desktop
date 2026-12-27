@@ -2,7 +2,10 @@
 Type=Application
 Name=NovoSistemaCam
 Comment=Painel da camera: ver ao vivo, webcam, gravar, movimento, gravacoes
-Exec=__PCDIR__/camera-gui.py
+Exec=python3 __PCDIR__/camera-gui.py
 Icon=camera-video
 Terminal=false
 Categories=AudioVideo;Video;
+Keywords=camera;webcam;garagem;yoosee;vigilancia;
+StartupNotify=true
+StartupWMClass=camera-gui.py
