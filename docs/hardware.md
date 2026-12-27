@@ -77,6 +77,11 @@ verdade:
 
 Quando existir um canal de controle, os botões (setas de mover e um botão de LED/IR) entram no painel.
 
+O infravermelho, porém, já funciona sozinho. A câmera tem sensor de luz e liga o modo noturno (o IR)
+automaticamente quando escurece, sem botão e sem controle nosso: basta apagar a luz do ambiente. O que
+ainda falta destravar é o controle manual (forçar o IR, o LED e o motor ligar ou desligar na mão), que
+cai nos dois caminhos acima.
+
 ## USB: upgrade futuro (com solda)
 
 A câmera não tem entrada USB de dados: a porta de alimentação é só energia, como é comum nessas câmeras.

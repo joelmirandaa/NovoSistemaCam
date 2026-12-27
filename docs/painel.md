@@ -60,13 +60,12 @@ Use um ou outro para a mesma função, não os dois ao mesmo tempo, para não ab
   funciona tanto em sessão Xorg quanto Wayland.
 - A câmera aceita poucas sessões RTSP ao mesmo tempo. Ver ao vivo, webcam e gravar são, cada um, uma
   sessão. Com várias ligadas de uma vez, pode faltar banda.
-- A webcam virtual depende do módulo `v4l2loopback`. Se o botão avisar que não iniciou, prepare uma
-  vez (veja [webcam.md](webcam.md)):
-
-  ```bash
-  sudo modprobe v4l2loopback card_label="NovoSistemaCam" exclusive_caps=1
-  ```
-
+- A webcam virtual depende do módulo `v4l2loopback`. Se ele não estiver carregado, o botão Webcam
+  oferece carregar na hora, pedindo a sua senha uma vez. Só é preciso ter o módulo instalado (veja
+  [webcam.md](webcam.md)).
+- O infravermelho liga sozinho no escuro (modo noturno automático da câmera), então a webcam enxerga
+  no escuro sem nenhum botão. Controlar o IR, o LED e o motor na mão ainda não dá pelo PC, veja
+  [hardware.md](hardware.md).
 - Sem o GTK do Python, o atalho usa um painel simples por diálogos (`camera-panel.sh`, com `zenity`).
 
 ## Veja também

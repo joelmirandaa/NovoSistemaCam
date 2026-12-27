@@ -78,6 +78,14 @@ Para um diagnóstico rápido (câmera online, IP, portas, espaço das gravaçõe
 
 Para o gravador subir sozinho no boot (serviço systemd), veja [docs/servico.md](docs/servico.md).
 
+## Controle da câmera (motor, LED, infravermelho)
+
+Mover a câmera (pan/tilt), ligar o LED e forçar o infravermelho na mão ainda não dá pelo PC: a câmera
+só entrega o vídeo pela rede, e esse controle passa por um protocolo fechado do app. Depende de root
+(método 3) ou de engenharia reversa desse protocolo, e fica para uma fase futura. O infravermelho,
+porém, já liga sozinho no escuro: a câmera tem modo noturno automático, então a imagem continua
+visível no escuro sem nenhum botão. Detalhes e o plano em [docs/hardware.md](docs/hardware.md).
+
 ## Estrutura do repositório
 
 ```
@@ -119,6 +127,7 @@ NovoSistemaCam/
 - Visualizador de baixa latência e webcam virtual funcionando (método 1)
 - Gravador no PC com retenção, gestão e detecção de movimento com clipe (método 2)
 - Painel clicável juntando todas as funções do PC, e tudo pode rodar como serviço
+- Infravermelho automático no escuro; controle manual de motor e LED só com root (fase futura)
 - Root via cartão SD (métodos 3 e 4), fase de pesquisa
 
 ## Aviso
