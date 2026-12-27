@@ -18,10 +18,16 @@ if [ "${1:-}" = "--remove" ]; then
   exit 0
 fi
 
-command -v zenity >/dev/null || echo "Aviso: zenity nao encontrado. Instale com: sudo apt install -y zenity"
+# o painel principal e o app GTK (camera-gui.py); o zenity (camera-panel.sh)
+# fica como alternativa para quem nao tem o GTK do Python.
+if ! python3 -c 'import gi; gi.require_version("Gtk","3.0")' 2>/dev/null; then
+  echo "Aviso: GTK do Python nao encontrado. Instale com: sudo apt install -y python3-gi gir1.2-gtk-3.0"
+  echo "Sem ele, o atalho cai no painel simples (zenity)."
+fi
+command -v zenity >/dev/null || echo "Aviso: zenity (alternativa) nao encontrado: sudo apt install -y zenity"
 
 # garante que os scripts sao executaveis
-chmod +x "$HERE"/*.sh
+chmod +x "$HERE"/*.sh "$HERE"/*.py 2>/dev/null || true
 
 mkdir -p "$DEST"
 sed -e "s#__PCDIR__#$HERE#g" "$HERE/NovoSistemaCam.desktop" > "$PANEL"
