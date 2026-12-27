@@ -53,6 +53,7 @@ Rode o visualizador. Ele encontra a câmera na rede sozinho, pelo MAC.
 
 Para usar a câmera como webcam em Zoom, Meet ou OBS, veja [docs/webcam.md](docs/webcam.md).
 Para gravar no PC com retenção e gestão das gravações, veja [docs/gravador.md](docs/gravador.md).
+Para registrar eventos de movimento com snapshot, veja [docs/movimento.md](docs/movimento.md).
 
 Para um diagnóstico rápido (câmera online, IP, portas, espaço das gravações):
 
@@ -79,6 +80,7 @@ NovoSistemaCam/
         ├── camera-view.sh         visualizador de baixa latência
         ├── camera-webcam.sh       webcam virtual (v4l2loopback)
         ├── camera-record.sh       gravação em blocos no PC
+        ├── camera-motion.sh       detecção de movimento (log + snapshot)
         ├── camera-retention.sh    retenção automática por espaço
         ├── camera-manage.sh       gerir gravações (salvar, apagar, restaurar)
         ├── camera-status.sh       diagnóstico da câmera e das gravações

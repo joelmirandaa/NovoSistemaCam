@@ -30,7 +30,8 @@ Fase 1, lado do PC (atual):
   - [x] Apagar e desapagar (lixeira, não apaga de verdade)
   - [x] Salvar e não salvar (marcar trecho como protegido)
   - [x] Rodar como serviço (auto-start no boot, retenção por timer)
-  - [ ] Opcional: gravar só com detecção de movimento
+  - [x] Opcional: detecção de movimento (registra evento e snapshot)
+  - [ ] Opcional: gravar o clipe de vídeo do movimento, não só o snapshot
 
 Fase 2, lado da câmera (pesquisa):
 
