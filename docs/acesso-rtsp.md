@@ -62,3 +62,9 @@ ip neigh | awk '/c0:4b:24:f4:28:b5/{print $1; exit}'
 
 A câmera aceita poucas sessões RTSP simultâneas. Ao usar o stream no PC, feche a visualização ao vivo
 no app Yoosee para evitar que uma sessão derrube a outra.
+
+## Veja também
+
+- [latencia.md](latencia.md) - como baixar o atraso usando este stream.
+- [hardware.md](hardware.md) - a câmera que expõe esse RTSP.
+- [Índice da documentação](README.md)

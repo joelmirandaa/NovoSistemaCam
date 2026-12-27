@@ -55,3 +55,9 @@ Projetos de referência para esse chip:
 - MAC: `c0:4b:24:f4:28:b5`
 - IP: atribuído por DHCP e muda ao reiniciar. Recomendado reservar IP fixo por MAC no roteador. Os
   scripts do projeto contornam isso descobrindo o IP pelo MAC.
+
+## Veja também
+
+- [acesso-rtsp.md](acesso-rtsp.md) - como falar com o stream desta câmera.
+- [cartao-sd.md](cartao-sd.md) - os métodos de root que dependem deste chip.
+- [Índice da documentação](README.md)

@@ -6,7 +6,7 @@ qualquer app que liste webcams. O vídeo vem do RTSP local, então não passa pe
 No Linux isso usa o `v4l2loopback`, um módulo do kernel que cria um dispositivo de vídeo falso
 (`/dev/videoN`). O script alimenta esse dispositivo com o stream da câmera.
 
-## Pré-requisitos (uma vez)
+## Pré-requisitos
 
 ```bash
 sudo apt install -y ffmpeg v4l2loopback-dkms v4l-utils
@@ -52,3 +52,9 @@ echo 'options v4l2loopback card_label="NovoSistemaCam" exclusive_caps=1' | sudo 
 - Imagem travada ou app não abre: alguns apps exigem `exclusive_caps=1`. Recarregue o módulo com
   essa opção (`sudo modprobe -r v4l2loopback` e carregue de novo).
 - Latência: use o substream (`sub`). Veja [latencia.md](latencia.md) para os detalhes.
+
+## Veja também
+
+- [painel.md](painel.md) - ligar a webcam por um botão, sem terminal.
+- [latencia.md](latencia.md) - por que o substream tem menos atraso.
+- [Índice da documentação](README.md)

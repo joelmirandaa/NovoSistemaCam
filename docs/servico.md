@@ -66,3 +66,9 @@ ou os ajustes, edite `~/.config/systemd/user/novosistemacam-motion.service`.
 Ajuste o limite de espaço com a variável `REC_MAX_GB` (veja [gravador.md](gravador.md)). Lembre
 que a câmera aceita poucas sessões RTSP ao mesmo tempo: o gravador e a detecção de movimento já são
 duas sessões, então, com os dois como serviço, deixe o substream livre para assistir ao vivo.
+
+## Veja também
+
+- [painel.md](painel.md) - instalar e ligar os serviços pela seção Serviços, sem terminal.
+- [gravador.md](gravador.md) e [movimento.md](movimento.md) - o que cada serviço roda.
+- [Índice da documentação](README.md)

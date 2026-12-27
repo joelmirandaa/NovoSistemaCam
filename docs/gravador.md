@@ -6,7 +6,7 @@ O custo é que o PC precisa estar ligado para gravar.
 
 Tudo usa o RTSP local, então não precisa de root nem de mexer na câmera.
 
-## Pré-requisito
+## Pré-requisitos
 
 ```bash
 sudo apt install -y ffmpeg
@@ -79,5 +79,11 @@ se também quiser assistir ao vivo, prefira o substream num dos lados para não 
 
 ## Próximo passo possível
 
-Gravar só quando houver movimento, para economizar ainda mais espaço. Fica como melhoria futura
-(veja o [roadmap](roadmap.md)).
+Gravar só quando houver movimento, para economizar ainda mais espaço. Veja [movimento.md](movimento.md).
+
+## Veja também
+
+- [painel.md](painel.md) - gravar e gerir por botões, sem terminal.
+- [servico.md](servico.md) - deixar o gravador subindo sozinho no boot.
+- [movimento.md](movimento.md) - gravar só com movimento, por evento.
+- [Índice da documentação](README.md)

@@ -68,3 +68,9 @@ Use um ou outro para a mesma função, não os dois ao mesmo tempo, para não ab
   ```
 
 - Sem o GTK do Python, o atalho usa um painel simples por diálogos (`camera-panel.sh`, com `zenity`).
+
+## Veja também
+
+- [webcam.md](webcam.md), [gravador.md](gravador.md), [movimento.md](movimento.md) - as funções por trás dos botões.
+- [servico.md](servico.md) - deixar as funções subindo sozinhas no boot.
+- [Índice da documentação](README.md)

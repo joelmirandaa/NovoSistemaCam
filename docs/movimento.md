@@ -100,3 +100,10 @@ Se estiver pegando movimento demais (galho ao vento, sombra), suba o `MOTION_THR
   em 720p, rode com `main`, ao custo de uma análise mais pesada.
 - O buffer circular em `recordings/eventos/.buffer/` é sobrescrito em ciclo e fica limitado a poucos
   MB. Ele não é limpo ao sair; o próprio ciclo mantém o tamanho sob controle.
+
+## Veja também
+
+- [painel.md](painel.md) - ligar a detecção por um botão, sem terminal.
+- [gravador.md](gravador.md) - gravação contínua, para rodar em paralelo.
+- [servico.md](servico.md) - deixar a detecção subindo sozinha no boot.
+- [Índice da documentação](README.md)
