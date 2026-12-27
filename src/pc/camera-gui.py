@@ -126,15 +126,12 @@ class Panel(Gtk.Window):
         return head
 
     def _build_video(self):
-        self.overlay = Gtk.Overlay(); self.overlay.get_style_context().add_class("video")
-        # Gtk.Socket (X11) para embutir o mpv dentro da janela de forma confiavel.
+        # Gtk.Socket (X11) como filho direto, para embutir o mpv de forma confiavel.
+        # (Dentro de um Overlay o socket nao aceita a janela do mpv.)
+        box = Gtk.Box(); box.get_style_context().add_class("video")
         self.video = Gtk.Socket()
-        self.overlay.add(self.video)
-        self.aviso = Gtk.Label(label="Procurando a camera na rede...")
-        self.aviso.get_style_context().add_class("aviso")
-        self.aviso.set_halign(Gtk.Align.CENTER); self.aviso.set_valign(Gtk.Align.CENTER)
-        self.overlay.add_overlay(self.aviso)
-        return self.overlay
+        box.pack_start(self.video, True, True, 0)
+        return box
 
     def _build_lateral(self):
         self.revealer = Gtk.Revealer()
@@ -213,11 +210,9 @@ class Panel(Gtk.Window):
     def _on_ip(self, ip):
         if ip:
             self.ip = ip
-            self.aviso.hide()
             self.start_view()
             self._set_online(True)
         else:
-            self.aviso.set_text("Camera nao encontrada. Ela esta ligada?")
             self._set_online(False)
         self.update_ui()
         return False
@@ -270,8 +265,17 @@ class Panel(Gtk.Window):
     def start_view(self):
         if not self.ip:
             return
-        self._kill("view")
+        if not self.video.get_realized():
+            self.video.realize()
         wid = self.video.get_id()
+        if not wid:
+            # a janela X do socket ainda nao existe: tenta de novo em instantes
+            self._view_tries = getattr(self, "_view_tries", 0) + 1
+            if self._view_tries <= 25:
+                GLib.timeout_add(200, self.start_view)
+            return
+        self._view_tries = 0
+        self._kill("view")
         url = "rtsp://%s:554/onvif2" % self.ip
         # Forca o mpv no X11 (o --wid e X11); sem isso ele abre janela propria no Wayland.
         env = dict(os.environ)
@@ -419,12 +423,9 @@ class Panel(Gtk.Window):
         if self._alive("record"): modos.append("gravando")
         if self._alive("motion"): modos.append("movimento")
         if self._alive("view") and not modos: modos.append("ao vivo")
-        self.modo.set_text(("  ".join(modos)) if modos else "parado")
-        if self._alive("view"):
-            self.aviso.hide()
-        else:
-            self.aviso.set_text("Camera offline" if not self.ip else "Parado. Clique em Ao vivo.")
-            self.aviso.show()
+        if not modos:
+            modos.append("offline" if not self.ip else "parado")
+        self.modo.set_text("  ".join(modos))
 
     def on_quit(self, *_):
         for k in list(self.procs):
@@ -435,7 +436,6 @@ class Panel(Gtk.Window):
 def main():
     win = Panel()
     win.show_all()
-    win.aviso.show()
     Gtk.main()
 
 
