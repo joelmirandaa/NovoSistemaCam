@@ -36,15 +36,29 @@ pela rede, não tocam o cartão e funcionam em qualquer câmera com RTSP. Os mé
 da câmera, carregados do cartão SD no boot, e por isso dependem de root e são específicos do chip
 (Anyka AK3918).
 
-## Começando (método 1, visualizador)
+## Começando (painel clicável)
 
-Pré-requisito: `mpv`.
+A forma mais simples de usar tudo é pelo painel: uma telinha com botões para ver ao vivo, ligar a
+webcam, gravar, detectar movimento e gerir as gravações, sem terminal.
+
+Pré-requisitos: `mpv`, `ffmpeg` e `zenity` (o zenity já vem no GNOME).
 
 ```bash
-sudo apt install -y mpv
+sudo apt install -y mpv ffmpeg zenity
 ```
 
-Rode o visualizador. Ele encontra a câmera na rede sozinho, pelo MAC.
+Instale o atalho no menu de aplicativos e abra o `NovoSistemaCam` com dois cliques:
+
+```bash
+./src/pc/install-panel.sh
+```
+
+Detalhes em [docs/painel.md](docs/painel.md).
+
+## Usando por linha de comando
+
+Quem preferir o terminal pode chamar cada função direto. O visualizador encontra a câmera na rede
+sozinho, pelo MAC.
 
 ```bash
 ./src/pc/camera-view.sh        # substream 360p, menor latência
@@ -74,27 +88,34 @@ NovoSistemaCam/
 │   ├── latencia.md      análise e solução de latência
 │   ├── webcam.md        usar a câmera como webcam virtual
 │   ├── gravador.md      gravar no PC: retenção e gestão
+│   ├── movimento.md     detecção de movimento (snapshot e clipe)
+│   ├── painel.md        o painel clicável
+│   ├── servico.md       rodar as funções como serviço do systemd
 │   └── roadmap.md       os 4 métodos e as fases do projeto
 └── src/
     └── pc/              código que roda no PC (métodos 1 e 2)
+        ├── camera-panel.sh        painel clicável (todas as funções)
         ├── camera-view.sh         visualizador de baixa latência
         ├── camera-webcam.sh       webcam virtual (v4l2loopback)
         ├── camera-record.sh       gravação em blocos no PC
-        ├── camera-motion.sh       detecção de movimento (log + snapshot)
+        ├── camera-motion.sh       detecção de movimento (snapshot e clipe)
         ├── camera-retention.sh    retenção automática por espaço
         ├── camera-manage.sh       gerir gravações (salvar, apagar, restaurar)
         ├── camera-status.sh       diagnóstico da câmera e das gravações
-        ├── install-service.sh     instala gravador e retenção como serviço
+        ├── install-panel.sh       instala o atalho do painel no menu
+        ├── install-service.sh     instala as funções como serviço
         ├── systemd/               units do systemd (gravador, retenção, movimento)
         ├── lib/common.sh          funções compartilhadas (descoberta de IP)
-        └── Camera-Garagem.desktop atalho clicável
+        ├── NovoSistemaCam.desktop atalho do painel
+        └── Camera-Garagem.desktop atalho de ver ao vivo
 ```
 
 ## Status atual
 
 - Acesso RTSP local mapeado e documentado
 - Visualizador de baixa latência e webcam virtual funcionando (método 1)
-- Gravador no PC com retenção e gestão funcionando (método 2)
+- Gravador no PC com retenção, gestão e detecção de movimento com clipe (método 2)
+- Painel clicável juntando todas as funções do PC, e tudo pode rodar como serviço
 - Root via cartão SD (métodos 3 e 4), fase de pesquisa
 
 ## Aviso
