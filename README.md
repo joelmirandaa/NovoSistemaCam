@@ -38,13 +38,14 @@ da câmera, carregados do cartão SD no boot, e por isso dependem de root e são
 
 ## Começando (painel clicável)
 
-A forma mais simples de usar tudo é pelo painel: uma telinha com botões para ver ao vivo, ligar a
-webcam, gravar, detectar movimento e gerir as gravações, sem terminal.
+A forma mais simples de usar tudo é pelo painel: uma janela só, com a imagem ao vivo da câmera em
+cima e os botões embaixo para ligar a webcam, gravar, detectar movimento e gerir as gravações, sem
+terminal.
 
-Pré-requisitos: `mpv`, `ffmpeg` e `zenity` (o zenity já vem no GNOME).
+Pré-requisitos: `mpv`, `ffmpeg` e o GTK do Python.
 
 ```bash
-sudo apt install -y mpv ffmpeg zenity
+sudo apt install -y mpv ffmpeg python3-gi gir1.2-gtk-3.0
 ```
 
 Instale o atalho no menu de aplicativos e abra o `NovoSistemaCam` com dois cliques:
@@ -94,7 +95,8 @@ NovoSistemaCam/
 │   └── roadmap.md       os 4 métodos e as fases do projeto
 └── src/
     └── pc/              código que roda no PC (métodos 1 e 2)
-        ├── camera-panel.sh        painel clicável (todas as funções)
+        ├── camera-gui.py          painel clicável (janela única, GTK)
+        ├── camera-panel.sh        painel simples por diálogos (alternativa, zenity)
         ├── camera-view.sh         visualizador de baixa latência
         ├── camera-webcam.sh       webcam virtual (v4l2loopback)
         ├── camera-record.sh       gravação em blocos no PC

@@ -2,7 +2,7 @@
 Type=Application
 Name=NovoSistemaCam
 Comment=Painel da camera: ver ao vivo, webcam, gravar, movimento, gravacoes
-Exec=__PCDIR__/camera-panel.sh
+Exec=__PCDIR__/camera-gui.py
 Icon=camera-video
 Terminal=false
 Categories=AudioVideo;Video;

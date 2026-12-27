@@ -32,7 +32,7 @@ Fase 1, lado do PC (atual):
   - [x] Rodar como serviço (auto-start no boot, retenção por timer)
   - [x] Opcional: detecção de movimento (registra evento e snapshot)
   - [x] Opcional: gravar o clipe de vídeo do movimento, com pré-roll
-- [x] Painel clicável juntando todas as funções do PC (`src/pc/camera-panel.sh`)
+- [x] Painel clicável em janela única, com vídeo ao vivo embutido (`src/pc/camera-gui.py`)
 
 Fase 2, lado da câmera (pesquisa):
 
