@@ -10,14 +10,28 @@ CAM_SUBNET="${CAM_SUBNET:-192.168.1}"
 # Imprime o IP e retorna 0 se achar; retorna 1 se não achar.
 cam_find_ip() {
   local ip
-  ip=$(ip neigh | awk -v m="$CAM_MAC" 'tolower($0) ~ tolower(m){print $1; exit}')
-  if [ -z "$ip" ]; then
-    # popula a tabela ARP varrendo a sub-rede
-    local i
-    for i in $(seq 1 254); do ping -c1 -W1 "$CAM_SUBNET.$i" >/dev/null 2>&1 & done
-    wait
-    ip=$(ip neigh | awk -v m="$CAM_MAC" 'tolower($0) ~ tolower(m){print $1; exit}')
-  fi
+  ip=$(_cam_ip_from_neigh) && { echo "$ip"; return 0; }
+
+  # popula a tabela ARP varrendo a sub-rede
+  local i
+  for i in $(seq 1 254); do ping -c1 -W1 "$CAM_SUBNET.$i" >/dev/null 2>&1 & done
+  wait
+
+  # a resolucao do vizinho e assincrona, ainda mais no Wi-Fi: espera o lladdr
+  # aparecer em vez de ler a tabela uma vez so logo apos o sweep.
+  for i in $(seq 1 10); do
+    ip=$(_cam_ip_from_neigh) && { echo "$ip"; return 0; }
+    sleep 0.5
+  done
+  return 1
+}
+
+# Le o IP da camera na tabela de vizinhos. So aceita entrada com lladdr
+# resolvido (ignora FAILED/INCOMPLETE). Retorna 1 se nao houver.
+_cam_ip_from_neigh() {
+  local ip
+  ip=$(ip neigh | awk -v m="$CAM_MAC" \
+    'tolower($0) ~ tolower(m) && /lladdr/ {print $1; exit}')
   [ -n "$ip" ] && { echo "$ip"; return 0; }
   return 1
 }
