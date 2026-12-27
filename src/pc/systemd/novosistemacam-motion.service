@@ -1,0 +1,16 @@
+[Unit]
+Description=NovoSistemaCam deteccao de movimento (registra eventos e clipes)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Clipe de video por evento ligado. Para so snapshot, troque para 0.
+Environment=MOTION_CLIP=1
+# Usa o substream (mais leve) por padrao. Para 720p, acrescente "main".
+ExecStart=__PCDIR__/camera-motion.sh
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=default.target
