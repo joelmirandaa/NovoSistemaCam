@@ -4,7 +4,7 @@ Sistema próprio para câmeras de segurança Wi-Fi, como alternativa aberta ao a
 fábrica. A proposta é sobrepor um sistema nosso à câmera para ter controle total: ver com baixa
 latência, gravar onde quisermos e, no nível avançado, rodar o sistema dentro da própria câmera.
 
-A documentação de cada etapa fica em [`docs/`](docs/).
+A documentação de cada etapa fica em [`docs/`](docs/README.md), com índice e páginas no mesmo formato.
 
 ## Por que
 
@@ -84,14 +84,16 @@ Para o gravador subir sozinho no boot (serviço systemd), veja [docs/servico.md]
 NovoSistemaCam/
 ├── README.md            este arquivo
 ├── docs/                documentação técnica e do processo
-│   ├── hardware.md      a câmera por dentro (SoC Anyka, placa, PTZ)
-│   ├── acesso-rtsp.md   como acessar o stream (portas, URLs, specs)
-│   ├── latencia.md      análise e solução de latência
+│   ├── README.md        índice da documentação
+│   ├── painel.md        o painel clicável
 │   ├── webcam.md        usar a câmera como webcam virtual
 │   ├── gravador.md      gravar no PC: retenção e gestão
 │   ├── movimento.md     detecção de movimento (snapshot e clipe)
-│   ├── painel.md        o painel clicável
 │   ├── servico.md       rodar as funções como serviço do systemd
+│   ├── cartao-sd.md     métodos 3 e 4: root pelo cartão SD
+│   ├── hardware.md      a câmera por dentro (SoC Anyka, placa, PTZ)
+│   ├── acesso-rtsp.md   como acessar o stream (portas, URLs, specs)
+│   ├── latencia.md      análise e solução de latência
 │   └── roadmap.md       os 4 métodos e as fases do projeto
 └── src/
     └── pc/              código que roda no PC (métodos 1 e 2)

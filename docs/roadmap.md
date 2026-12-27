@@ -34,7 +34,7 @@ Fase 1, lado do PC (atual):
   - [x] Opcional: gravar o clipe de vídeo do movimento, com pré-roll
 - [x] Painel clicável em janela única, com vídeo ao vivo embutido (`src/pc/camera-gui.py`)
 
-Fase 2, lado da câmera (pesquisa):
+Fase 2, lado da câmera (pesquisa). Guia em [cartao-sd.md](cartao-sd.md):
 
 - [ ] Provar o SD-autorun nesta câmera (ganhar root sem solda)
 - [ ] Backup completo do firmware original (anti-brick)
@@ -51,3 +51,7 @@ Fase 2, lado da câmera (pesquisa):
   é mais seguro que reescrever o firmware inteiro.
 - PC primeiro. Os métodos 1 e 2 não têm risco e funcionam em qualquer câmera com RTSP, por isso vêm
   antes do trabalho de root.
+
+## Veja também
+
+- [Índice da documentação](README.md)

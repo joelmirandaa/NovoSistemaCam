@@ -50,3 +50,9 @@ Capturado do stream local via UDP:
 
 Para menor latência, prefira o substream. A resolução menor decodifica mais rápido e o keyframe mais
 frequente faz a imagem iniciar e recuperar mais cedo.
+
+## Veja também
+
+- [acesso-rtsp.md](acesso-rtsp.md) - as URLs e por que só UDP funciona.
+- [webcam.md](webcam.md) - onde a baixa latência mais importa.
+- [Índice da documentação](README.md)
